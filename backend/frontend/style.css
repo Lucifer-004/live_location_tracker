@@ -1,0 +1,96 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: sans-serif;
+}
+#map {
+    height: 100vh; /* Make the map take up the full viewport height */
+    width: 100vw;  /* Make the map take up the full viewport width */
+}
+
+/* --- BRUTE FORCE MARKER IMAGE FIX --- */
+/* This is necessary because of security restrictions on loading default Leaflet images from CDNs. */
+
+.leaflet-default-icon-path {
+    background-image: url('./images/marker-icon.png');
+}
+
+/* Ensure the background image path is loaded for the standard icon class */
+.leaflet-default-icon-path, .leaflet-marker-icon {
+    background-image: url('./images/marker-icon.png');
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+
+
+/* This is necessary because of security restrictions on loading default Leaflet images from CDNs. */
+.leaflet-default-icon-path, .leaflet-marker-icon {
+    /* Use the same public image URL as a background-image fallback */
+    background-image: url('./images/marker-icon.png');
+    background-size: 25px 41px; 
+    background-repeat: no-repeat;
+}
+
+/* Name labels above markers */
+.leaflet-tooltip.name-label {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0 4px;
+  font-weight: 600;
+  font-size: 12px;
+  white-space: nowrap;
+  text-shadow: 0 0 2px #ffffff, 0 0 4px #ffffff; /* readable on maps */
+}
+
+
+
+
+.pin-marker {
+  --pin-color: hsl(210, 85%, 50%);
+  position: relative;
+  width: 22px;
+  height: 22px;
+  background: var(--pin-color);
+  border-radius: 50% 50% 50% 0;         /* teardrop shape */
+  transform: rotate(-45deg);
+  box-shadow: 0 2px 6px rgba(0,0,0,.3);
+}
+
+/* the point */
+.pin-marker::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  right: 6px;
+  width: 0;
+  height: 0;
+  border: 7px solid transparent;
+  border-top-color: var(--pin-color);
+  transform: rotate(45deg);
+  filter: brightness(0.9);
+}
+
+/* inner white dot */
+.pin-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) rotate(45deg); /* compensate parent rotate */
+}
+
+/* Name labels above markers */
+.leaflet-tooltip.name-label {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0 4px;
+  font-weight: 600;
+  font-size: 12px;
+  white-space: nowrap;
+  text-shadow: 0 0 2px #ffffff, 0 0 4px #ffffff;
+}
